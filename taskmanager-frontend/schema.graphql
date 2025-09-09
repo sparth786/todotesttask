@@ -1,0 +1,39 @@
+"""
+The purpose of the `cost` directive is to define a `weight` for GraphQL types,
+fields, and arguments. Static analysis can use these weights when calculating
+the overall cost of a query or response.
+"""
+directive @cost(
+  """
+  The `weight` argument defines what value to add to the overall cost for every
+  appearance, or possible appearance, of a type, field, argument, etc.
+  """
+  weight: String!
+) on SCALAR | OBJECT | FIELD_DEFINITION | ARGUMENT_DEFINITION | ENUM | INPUT_FIELD_DEFINITION
+
+type Mutation {
+  createTask(title: String!, description: String!): TaskItem!
+  updateTaskStatus(id: Int!, status: String!): TaskItem!
+  deleteTask(id: Int!): TaskItem!
+}
+
+type Query {
+  allTasks: [TaskItem!]!
+}
+
+type Subscription {
+  onTaskUpdated: TaskEvent!
+}
+
+type TaskEvent {
+  task: TaskItem!
+  mutationType: String!
+}
+
+type TaskItem {
+  id: ID!
+  title: String!
+  description: String!
+  status: String!
+}
+
